@@ -24,13 +24,23 @@ const en: Strings = {
 
   onboarding: {
     tagline: 'A knowledge-sharing **game** to help decide how to **restore the terraces**.',
-    valley:
-      'In the **Roya valley**, between the Mercantour and the Mediterranean, **23,000 dry-stone terraces**, a know-how **recognised by UNESCO**.',
+    question: 'How can we **preserve the heritage of cultivation terraces** and **adapt them to climate change**?',
+    languageTitle: 'Which language would you like to play in?',
+    preferencesTitle: 'How would you like to play?',
+    preferencesSubtitle: 'You can change your mind at any time in “About”.',
+    modes: {
+      classic: { label: 'Classic mode', hint: 'Each card shows its title.' },
+      expert: {
+        label: 'Expert mode',
+        hint: 'Cards without titles: guess what they show and suggest your own title.',
+      },
+    },
     roleTitle: 'Who are you?',
     roleSubtitle: 'Your profile helps us compare how people see the landscape.',
     roleHint: 'Several answers possible',
     territoryTitle: 'What is your connection to the area?',
     sourceTitle: 'How did you hear about Terrcatt?',
+    sourceOtherPlaceholder: 'Tell us more if you like (optional)',
     roles: {
       owner: 'Owner of terraces or land',
       'public-actor': 'Elected official or public body',
@@ -149,7 +159,6 @@ const en: Strings = {
     ctaBody:
       'Are you dealing with landscape restoration, participatory land management or post-disaster resilience? Get in touch to explore how this method could be adapted to your context.',
     ctaButton: 'Contact us',
-    contactSubject: 'Terrcatt project: getting in touch',
     publicationsTitle: 'The research',
     publicationsBody: 'The “study’s view” shown in your results comes from the field observations published by the team.',
     publicationDetails: {
@@ -211,6 +220,22 @@ const en: Strings = {
         'Confirm. Terrcatt opens in its own window, without tabs.',
       ],
     },
+  },
+
+  contact: {
+    title: 'Contact us',
+    lead:
+      'A question, a comment about the game, a similar project for your area? Write to us here: your message goes straight to the team.',
+    messageLabel: 'Your message',
+    messagePlaceholder: 'Write your message…',
+    emailLabel: 'Your email address (optional)',
+    emailHint: 'Only if you would like a reply.',
+    send: 'Send',
+    sending: 'Sending…',
+    sentTitle: 'Thank you, your message has been sent!',
+    sentText: 'The team will reply if you left your address.',
+    another: 'Send another message',
+    error: 'The message could not be sent. Check your connection and try again.',
   },
 
   notFound: {

@@ -3,10 +3,11 @@ import {
   StyleSheet,
   View,
   Text,
+  TextInput,
   Pressable,
   ScrollView,
+  Switch,
   useWindowDimensions,
-  ImageSourcePropType,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import Animated, {
@@ -21,13 +22,12 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { CARDS, useCards, UserProfile, ProfileRole } from '@/context/CardContext';
 import { Card, MAX_LAYOUT_WIDTH } from '@/components/Card';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
-import { useT, Rich } from '@/i18n';
+import { useT, Rich, LANGUAGES } from '@/i18n';
+import { Language } from '@/i18n/language';
 
 // Entry photograph: the Roya valley and Breil-sur-Roya seen from the Arpette summit.
 // Horizon06, CC BY-SA 4.0, Wikimedia Commons (credited in « En savoir plus »).
 const ENTRY_PHOTO = require('@/assets/images/roya-vallee.jpg');
-// Version C: Marianne Cohen's photograph of dry-stone terraces in the Roya (April 2025).
-const TERRACES_PHOTO = require('@/assets/images/roya-terrasses.jpg');
 
 
 const RATING_DOTS = [
@@ -67,6 +67,19 @@ const SOURCE_OPTIONS: QuestionOption[] = [
   { value: 'press', emoji: '📰' },
   { value: 'online-search', emoji: '🔎' },
   { value: 'other', emoji: '✨' },
+];
+
+// Language names are shown in their own language, whatever the current one.
+const LANGUAGE_OPTIONS: QuestionOption[] = [
+  { value: 'fr', emoji: '🇫🇷' },
+  { value: 'en', emoji: '🇬🇧' },
+  { value: 'it', emoji: '🇮🇹' },
+];
+const LANGUAGE_NAMES = Object.fromEntries(LANGUAGES.map((l) => [l.code, l.name]));
+
+const MODE_OPTIONS: { value: 'classic' | 'expert'; emoji: string }[] = [
+  { value: 'classic', emoji: '🃏' },
+  { value: 'expert', emoji: '🔍' },
 ];
 
 const DOT_CYCLE_MS = 2200;
@@ -128,13 +141,7 @@ function AnimatedRatingScale() {
 const KEN_BURNS_MS = 20000;
 const KEN_BURNS_SCALE = 1.1;
 
-function DriftingPhoto({
-  animated,
-  source = ENTRY_PHOTO,
-}: {
-  animated: boolean;
-  source?: ImageSourcePropType;
-}) {
+function DriftingPhoto({ animated }: { animated: boolean }) {
   const scale = useSharedValue(1);
 
   useEffect(() => {
@@ -145,34 +152,34 @@ function DriftingPhoto({
 
   return (
     <Animated.Image
-      source={source}
+      source={ENTRY_PHOTO}
       style={[StyleSheet.absoluteFill, styles.image, animatedStyle]}
       resizeMode="cover"
     />
   );
 }
 
+// Order asked by the client (4 Oct 2026): language right after the first image,
+// the other preferences (expert mode…) after the profile questions.
 type StepKey =
   | 'hook'
-  | 'hookPhoto'
-  | 'hookTerraces'
+  | 'language'
   | 'role'
   | 'territory'
   | 'source'
+  | 'preferences'
   // How the game works, one idea per page: the cards, the vote, no wrong answer.
   | 'howCards'
   | 'howVote'
   | 'howCompare';
 
-// Candidate first screens shown one after another while the client compares them
-// (then delete the other one, its step and the version badges).
 const STEPS: StepKey[] = [
   'hook',
-  'hookPhoto',
-  'hookTerraces',
+  'language',
   'role',
   'territory',
   'source',
+  'preferences',
   'howCards',
   'howVote',
   'howCompare',
@@ -227,25 +234,11 @@ function CardCarousel({ size, animated }: { size: number; animated: boolean }) {
   );
 }
 
-const HOOK_VERSIONS: Partial<Record<StepKey, string>> = {
-  hook: 'Version A : écran titre',
-  hookPhoto: 'Version B : photo en haut',
-  hookTerraces: 'Version C : photo des terrasses',
-};
-
-function VersionBadge({ label, top }: { label: string; top: number }) {
-  return (
-    <View style={[styles.versionBadge, { top: top + 12 }]} pointerEvents="none">
-      <Text style={styles.versionBadgeText}>{label}</Text>
-    </View>
-  );
-}
-
 export default function OnboardingScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
-  const { state, setProfile, completeOnboarding } = useCards();
+  const { state, setProfile, setLanguage, setExpertMode, setAnimationsEnabled, completeOnboarding } = useCards();
   const t = useT();
   const [stepIndex, setStepIndex] = useState(0);
   // Revisit from « En savoir plus » (already qualified) vs first arrival (gated).
@@ -264,7 +257,15 @@ export default function OnboardingScreen() {
     }
   };
 
+  // « Autre » free text: kept locally while typing, saved once on « Valider »
+  // (each profile update is logged, so not on every keystroke).
+  const [sourceOther, setSourceOther] = useState(state.profile.sourceOther ?? '');
+
   const goNext = () => {
+    if (step === 'source') {
+      const text = state.profile.source === 'other' ? sourceOther.trim() : '';
+      if ((state.profile.sourceOther ?? '') !== text) setProfile({ sourceOther: text || null });
+    }
     if (isLastStep) {
       completeOnboarding();
       handleClose();
@@ -323,10 +324,63 @@ export default function OnboardingScreen() {
   const renderStep = () => {
     switch (step) {
       case 'hook':
-      case 'hookPhoto':
-      case 'hookTerraces':
         // Rendered full-screen by renderHook(), outside the padded step container.
         return null;
+      case 'language':
+        return (
+          <View style={styles.questionPage}>
+            <Text style={styles.title}>{t.onboarding.languageTitle}</Text>
+            {renderOptions(LANGUAGE_OPTIONS, LANGUAGE_NAMES, [state.language], (value) => {
+              if (value !== state.language) setLanguage(value as Language);
+            })}
+          </View>
+        );
+      case 'preferences':
+        return (
+          <View style={styles.questionPage}>
+            <Text style={styles.title}>{t.onboarding.preferencesTitle}</Text>
+            <Text style={styles.subtitle}>{t.onboarding.preferencesSubtitle}</Text>
+            <View style={styles.optionsList}>
+              {MODE_OPTIONS.map((option) => {
+                const expert = option.value === 'expert';
+                const selected = state.expertMode === expert;
+                return (
+                  <Pressable
+                    key={option.value}
+                    style={({ pressed }) => [
+                      styles.optionCard,
+                      selected && styles.optionCardSelected,
+                      pressed && styles.optionCardPressed,
+                    ]}
+                    onPress={() => {
+                      if (!selected) setExpertMode(expert);
+                    }}
+                  >
+                    <Text style={styles.optionEmoji}>{option.emoji}</Text>
+                    <View style={styles.optionTexts}>
+                      <Text style={[styles.optionLabel, styles.optionLabelStacked, selected && styles.optionLabelSelected]}>
+                        {t.onboarding.modes[option.value].label}
+                      </Text>
+                      <Text style={styles.optionHint}>{t.onboarding.modes[option.value].hint}</Text>
+                    </View>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <View style={styles.prefRow}>
+              <View style={styles.optionTexts}>
+                <Text style={styles.prefLabel}>{t.about.animationsLabel}</Text>
+                <Text style={styles.optionHint}>{t.about.animationsHint}</Text>
+              </View>
+              <Switch
+                value={state.animationsEnabled}
+                onValueChange={setAnimationsEnabled}
+                trackColor={{ true: '#C4956A', false: '#DDD' }}
+                thumbColor="#fff"
+              />
+            </View>
+          </View>
+        );
       case 'role':
         return (
           <View style={styles.questionPage}>
@@ -359,6 +413,17 @@ export default function OnboardingScreen() {
               t.onboarding.sources,
               state.profile.source ? [state.profile.source] : [],
               (value) => selectSingle('source', value)
+            )}
+            {state.profile.source === 'other' && (
+              <TextInput
+                style={styles.otherInput}
+                value={sourceOther}
+                onChangeText={setSourceOther}
+                placeholder={t.onboarding.sourceOtherPlaceholder}
+                placeholderTextColor="#A39E98"
+                maxLength={200}
+                autoFocus
+              />
             )}
           </View>
         );
@@ -421,7 +486,7 @@ export default function OnboardingScreen() {
     }
   })();
 
-  const isHook = step === 'hook' || step === 'hookPhoto' || step === 'hookTerraces';
+  const isHook = step === 'hook';
   const isExplanation = step === 'howCards' || step === 'howVote';
   const buttonLabel = isLastStep
     ? t.common.start
@@ -453,7 +518,8 @@ export default function OnboardingScreen() {
     </View>
   );
 
-  // Title screen: the name, what it is (a game), then where the valley is and why it matters.
+  // Title screen (version A, chosen by the client on 4 Oct 2026): the name, what it
+  // is (a game), then the research question behind it.
   const renderHook = () => (
     <View style={[styles.container, styles.splashContainer]}>
       <DriftingPhoto animated={state.animationsEnabled} />
@@ -462,7 +528,6 @@ export default function OnboardingScreen() {
         locations={[0, 0.5, 1]}
         style={StyleSheet.absoluteFill}
       />
-      <VersionBadge label={HOOK_VERSIONS.hook ?? ''} top={insets.top} />
       <View style={[styles.languageCorner, { top: insets.top + 12 }]}>
         <LanguageSwitcher onPhoto />
       </View>
@@ -470,38 +535,12 @@ export default function OnboardingScreen() {
         <Text style={styles.splashWordmark}>Terrcatt</Text>
         <Rich text={t.onboarding.tagline} style={styles.splashPhrase} />
       </View>
-      <Rich text={t.onboarding.valley} style={styles.splashValley} />
+      <Rich text={t.onboarding.question} style={styles.splashQuestion} />
       <View style={{ paddingBottom: insets.bottom + 20 }}>{renderFooter(true)}</View>
     </View>
   );
 
-  // Version B: the photograph fills the top half with rounded bottom corners, the same
-  // three lines of text below on the page background.
-  const renderHookPhoto = (photo: ImageSourcePropType, badge: string) => (
-    <View style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        {/* Short screens give the photo less room so the three lines stay above the fold. */}
-        <View style={[styles.photoHalf, { height: height < 720 ? height * 0.32 : Math.min(height * 0.5, 560) }]}>
-          <DriftingPhoto animated={state.animationsEnabled} source={photo} />
-        </View>
-        <VersionBadge label={badge} top={insets.top} />
-        <View style={[styles.languageCorner, { top: insets.top + 12 }]}>
-          <LanguageSwitcher onPhoto />
-        </View>
-        <View style={[styles.photoHalfText, { maxWidth: MAX_LAYOUT_WIDTH }]}>
-          <Text style={styles.photoHalfName}>Terrcatt</Text>
-          <Rich text={t.onboarding.tagline} style={styles.photoHalfPhrase} />
-          <Rich text={t.onboarding.valley} style={styles.photoHalfValley} strongStyle={styles.strongOnLight} />
-        </View>
-      </ScrollView>
-      <View style={{ paddingBottom: insets.bottom + 20 }}>{renderFooter(false)}</View>
-    </View>
-  );
-
   if (step === 'hook') return renderHook();
-  if (step === 'hookPhoto') return renderHookPhoto(ENTRY_PHOTO, HOOK_VERSIONS.hookPhoto ?? '');
-  // Version C: same layout as B, with Marianne Cohen's terraces photograph.
-  if (step === 'hookTerraces') return renderHookPhoto(TERRACES_PHOTO, HOOK_VERSIONS.hookTerraces ?? '');
 
   return (
     <View style={[styles.container, { paddingTop: insets.top, paddingBottom: insets.bottom + 20 }]}>
@@ -569,55 +608,6 @@ const styles = StyleSheet.create({
     left: 16,
     zIndex: 10,
   },
-  versionBadge: {
-    position: 'absolute',
-    right: 16,
-    zIndex: 10,
-    backgroundColor: 'rgba(255,255,255,0.92)',
-    borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-  },
-  versionBadgeText: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#8A6240',
-  },
-  photoHalf: {
-    width: '100%',
-    overflow: 'hidden',
-    backgroundColor: '#E3ECFF',
-  },
-  photoHalfText: {
-    width: '100%',
-    flexGrow: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 28,
-    paddingVertical: 24,
-  },
-  photoHalfName: {
-    fontSize: 48,
-    lineHeight: 56,
-    fontWeight: '800',
-    letterSpacing: -1,
-    color: '#2B2620',
-    marginBottom: 10,
-  },
-  photoHalfPhrase: {
-    fontSize: 18,
-    lineHeight: 25,
-    fontWeight: '600',
-    color: '#8A6240',
-    textAlign: 'center',
-    marginBottom: 16,
-  },
-  photoHalfValley: {
-    fontSize: 15,
-    lineHeight: 22,
-    color: '#666',
-    textAlign: 'center',
-  },
   splashContainer: {
     backgroundColor: '#2A2118',
     overflow: 'hidden',
@@ -650,7 +640,7 @@ const styles = StyleSheet.create({
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 8,
   },
-  splashValley: {
+  splashQuestion: {
     alignSelf: 'center',
     maxWidth: 420,
     paddingHorizontal: 32,
@@ -761,6 +751,18 @@ const styles = StyleSheet.create({
     gap: 10,
     marginTop: 12,
   },
+  otherInput: {
+    width: '100%',
+    marginTop: 10,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.5,
+    borderColor: '#C4956A',
+    borderRadius: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    fontSize: 15,
+    color: '#333',
+  },
   optionsHint: {
     fontSize: 13,
     color: '#999',
@@ -796,6 +798,32 @@ const styles = StyleSheet.create({
     lineHeight: 21,
     color: '#444',
     fontWeight: '500',
+  },
+  optionTexts: {
+    flex: 1,
+  },
+  optionLabelStacked: {
+    flex: 0,
+    fontWeight: '600',
+  },
+  optionHint: {
+    fontSize: 13,
+    lineHeight: 18,
+    color: '#888',
+    marginTop: 2,
+  },
+  prefRow: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+    marginTop: 18,
+    paddingHorizontal: 4,
+  },
+  prefLabel: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#444',
   },
   optionLabelSelected: {
     color: '#8A6240',

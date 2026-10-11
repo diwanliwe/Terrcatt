@@ -4,8 +4,9 @@ import { useCards } from '@/context/CardContext';
 import { LANGUAGES } from '@/i18n';
 
 /**
- * FR / EN / IT segmented switch. `onPhoto` is the translucent dark variant used
- * over the welcome photograph; the default suits the light pages.
+ * FR / EN / IT switch. `onPhoto` is the discreet text-only variant used over the
+ * welcome photograph (active language white and underlined); the default is a
+ * segmented control for the light pages.
  */
 export function LanguageSwitcher({ onPhoto = false }: { onPhoto?: boolean }) {
   const { state, setLanguage } = useCards();
@@ -52,7 +53,8 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   groupOnPhoto: {
-    backgroundColor: 'rgba(20,14,8,0.45)',
+    padding: 0,
+    gap: 0,
   },
   groupOnLight: {
     backgroundColor: '#F1ECE6',
@@ -64,9 +66,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     alignItems: 'center',
   },
-  optionActiveOnPhoto: {
-    backgroundColor: '#FFFFFF',
-  },
+  optionActiveOnPhoto: {},
   optionActiveOnLight: {
     backgroundColor: '#C4956A',
   },
@@ -76,13 +76,17 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   labelOnPhoto: {
-    color: 'rgba(255,255,255,0.85)',
+    color: 'rgba(255,255,255,0.6)',
+    textShadowColor: 'rgba(0,0,0,0.4)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 4,
   },
   labelOnLight: {
     color: '#8A6240',
   },
   labelActiveOnPhoto: {
-    color: '#2B2620',
+    color: '#FFFFFF',
+    textDecorationLine: 'underline',
   },
   labelActiveOnLight: {
     color: '#FFFFFF',

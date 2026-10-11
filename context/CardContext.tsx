@@ -2,7 +2,7 @@ import React, { createContext, useContext, useReducer, useEffect, useRef, useSta
 import { AppState } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import { load, save, clear, createUserId, createDeviceSecret } from './persistence';
-import { pushSnapshot, pushEvents, deleteSnapshot } from './sync';
+import { pushSnapshot, pushEvents, deleteSnapshot, sendMessage } from './sync';
 import { ImageSourcePropType, Platform } from 'react-native';
 import { Language, LANGUAGE_CODES, detectLanguage, isLanguage } from '@/i18n/language';
 
@@ -37,6 +37,8 @@ export interface UserProfile {
   roles: ProfileRole[];
   territoryLink: TerritoryLink | null;
   source: AcquisitionSource | null;
+  /** Free text when source is « Autre » (optional). */
+  sourceOther: string | null;
 }
 
 /**
@@ -117,6 +119,7 @@ type CardAction =
   | { type: 'RESET_COMPARE' }
   | { type: 'RESET_RATING' }
   | { type: 'NEXT_RATING_CARD' }
+  | { type: 'PREVIOUS_RATING_CARD' }
   | { type: 'SET_COMMENT'; cardId: number; comment: CardComment }
   | { type: 'SET_PROFILE'; profile: Partial<UserProfile> }
   | { type: 'SET_ANIMATIONS_ENABLED'; enabled: boolean }
@@ -142,6 +145,7 @@ interface CardContextType {
   resetCompare: () => void;
   resetRating: () => void;
   nextRatingCard: () => void;
+  previousRatingCard: () => void;
   setGameMode: (mode: GameMode) => void;
   setComment: (cardId: number, comment: CardComment) => void;
   setProfile: (profile: Partial<UserProfile>) => void;
@@ -150,6 +154,8 @@ interface CardContextType {
   setExpertMode: (enabled: boolean) => void;
   /** Expert mode: the player's own title for a card (empty string clears it). */
   setCardTitle: (cardId: number, title: string) => void;
+  /** Contact page: sends a message to the team. Resolves false if it could not be sent. */
+  sendContactMessage: (message: string, email: string) => Promise<boolean>;
   /** Wipes every local trace and starts as a brand-new anonymous participant. */
   resetAll: () => Promise<void>;
   /** Clears the game and starts the next run for the same participant. */
@@ -181,6 +187,7 @@ const initialState: CardState = {
     roles: [],
     territoryLink: null,
     source: null,
+    sourceOther: null,
   },
   animationsEnabled: true,
   language: 'fr',
@@ -303,6 +310,12 @@ function cardReducer(state: CardState, action: CardAction): CardState {
         ...state,
         currentRatingIndex: state.currentRatingIndex + 1,
       };
+    case 'PREVIOUS_RATING_CARD':
+      // Back button in the game: the previous card comes back and can be rated again.
+      return {
+        ...state,
+        currentRatingIndex: Math.max(0, state.currentRatingIndex - 1),
+      };
     case 'RESET_SWIPE':
       return {
         ...state,
@@ -384,6 +397,7 @@ export function CardProvider({ children }: { children: ReactNode }) {
               expertMode: stored.expertMode ?? false,
               cardTitles: stored.cardTitles ?? {},
               language: isLanguage(stored.language) ? stored.language : detectLanguage(),
+              profile: { ...stored.profile, sourceOther: stored.profile?.sourceOther ?? null },
             }
           : freshState(),
       });
@@ -439,6 +453,14 @@ export function CardProvider({ children }: { children: ReactNode }) {
 
   const startNewRun = () => {
     dispatch({ type: 'NEW_RUN' });
+  };
+
+  const sendContactMessage = async (message: string, email: string) => {
+    const s = latest.current;
+    // The message references the participant row: make sure it exists first.
+    const { deviceSecret, events, ...snapshot } = s;
+    if (!(await pushSnapshot(s.userId, deviceSecret, snapshot))) return false;
+    return sendMessage(s.userId, deviceSecret, message, email, s.language);
   };
 
   const resetAll = async () => {
@@ -505,6 +527,10 @@ export function CardProvider({ children }: { children: ReactNode }) {
     dispatch({ type: 'NEXT_RATING_CARD' });
   };
 
+  const previousRatingCard = () => {
+    dispatch({ type: 'PREVIOUS_RATING_CARD' });
+  };
+
   const setGameMode = (mode: GameMode) => {
     dispatch({ type: 'SET_GAME_MODE', mode });
   };
@@ -549,6 +575,7 @@ export function CardProvider({ children }: { children: ReactNode }) {
         resetCompare,
         resetRating,
         nextRatingCard,
+        previousRatingCard,
         setGameMode,
         setComment,
         setProfile,
@@ -556,6 +583,7 @@ export function CardProvider({ children }: { children: ReactNode }) {
         setLanguage,
         setExpertMode,
         setCardTitle,
+        sendContactMessage,
         resetAll,
         startNewRun,
         completeOnboarding,

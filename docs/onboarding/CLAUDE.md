@@ -42,23 +42,32 @@ Purpose: emotional + credibility hook in one screen. Condensed from the current 
 story pages (welcome + heritage) — one strong screen beats two good ones when four
 questions follow.
 
-- Layout (chosen 4 Oct 2026, out of three versions): title screen. The photograph
-  fills the whole screen behind a dark gradient, with a slow Ken Burns push-in. Photo:
-  the Roya valley and Breil-sur-Roya from the Arpette summit
-  (`assets/images/roya-vallee.jpg`, Horizon06, CC BY-SA 4.0, contrast retouched,
-  credited in « En savoir plus »). No icon.
-- Comparison in progress (4 Oct 2026): a second candidate, step `hookPhoto` (« Version
-  B »), shows the photo on the top half with rounded bottom corners and the same three
-  lines below on the page background. Both screens carry a version badge
-  (`HOOK_VERSIONS` in `app/onboarding.tsx`); keep one, delete the other step and badges.
-- Text, in this order (client asked for a positive anchoring, no storm, short):
-  1. Name: **« Terrcatt »**, large, so the app's name is known at first glance.
-  2. What it is: « Un jeu de partage des connaissances pour aider à la décision de
-     réhabiliter les terrasses. »
-  3. The valley, at the bottom above the button: « Dans la vallée de la Roya, entre
-     Mercantour et Méditerranée, 23 000 terrasses en pierre sèche, un savoir-faire
-     reconnu par l'UNESCO. »
+- Layout: **version A** (chosen by Marianne Cohen, 4 Oct 2026; versions B and C,
+  photo on the top half, were removed). The valley photograph fills the screen behind
+  a dark gradient, slow Ken Burns push-in. Photo: `assets/images/roya-vallee.jpg`
+  (Horizon06, CC BY-SA 4.0, contrast retouched, credited in « En savoir plus »).
+- Discreet FR / EN / IT switch in the top-left corner (`LanguageSwitcher onPhoto`).
+- Text, in this order:
+  1. **« Terrcatt »**, large.
+  2. « Un **jeu** de partage des connaissances pour aider à la décision de
+     **réhabiliter les terrasses**. »
+  3. At the bottom, above the button, the research question (Marianne, 4 Oct 2026:
+     the Roya facts are already in « En savoir plus »; the screen should say that the
+     game is about preservation and climate adaptation): « Comment **préserver le
+     patrimoine des terrasses de culture** et les **adapter au changement
+     climatique** ? »
 - CTA: « Découvrir »
+
+### S1b — Language (11 Oct 2026, asked by the client)
+
+Right after the welcome image: « Dans quelle langue souhaitez-vous jouer ? » with
+Français / English / Italiano (the detected language is preselected).
+
+### S4b — Preferences (11 Oct 2026, asked by the client)
+
+After the three profile questions: « Comment souhaitez-vous jouer ? », classic mode
+or expert mode (cards without titles), and the animations switch. Same settings as in
+« En savoir plus ».
 
 ### S2 — Role: « Qui êtes-vous ? »
 
@@ -95,6 +104,9 @@ potential partners.
   prompt on the results screen).
 
 ### S4 — Acquisition: « Comment nous avez-vous connus ? »
+
+(4 Oct 2026) Choosing « Autre » shows an optional text field; the text is saved as
+`profile.sourceOther` when the player taps « Valider » (column `source_other`).
 
 Purpose: measure which channels bring which personas (lead-magnet analytics).
 

@@ -106,7 +106,7 @@ export default function CardDetailScreen() {
             <Text style={styles.body}>{t.detail.furtherBody}</Text>
             <Image
               source={require('@/assets/images/roya-terrasses.jpg')}
-              style={[styles.slotImage, { height: contentWidth * 0.62 }]}
+              style={[styles.slotImage, { height: contentWidth * 0.75 }]}
               resizeMode="cover"
             />
             <Text style={styles.slotCaption}>{t.detail.furtherCaption}</Text>

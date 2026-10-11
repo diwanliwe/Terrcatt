@@ -57,6 +57,7 @@ function RootLayoutNav() {
             <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
             <Stack.Screen name="card/[id]" options={{ headerShown: false }} />
             <Stack.Screen name="install" options={{ headerShown: false }} />
+            <Stack.Screen name="contact" options={{ headerShown: false }} />
             <Stack.Screen
               name="onboarding"
               options={{ headerShown: false, presentation: 'fullScreenModal' }}

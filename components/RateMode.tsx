@@ -35,7 +35,7 @@ const EXIT_MS = 260;
 const ENTER_MS = 200;
 
 export function RateMode() {
-  const { state, rateCard, nextRatingCard, startNewRun, setCardTitle } = useCards();
+  const { state, rateCard, nextRatingCard, previousRatingCard, startNewRun, setCardTitle } = useCards();
   const t = useT();
   // Expert mode (test option, « En savoir plus »): the card has no title and the
   // player may write what they think it illustrates before voting.
@@ -103,6 +103,18 @@ export function RateMode() {
     [isComplete, currentCard, width, translateX, scale, opacity, commitRating]
   );
 
+  // Back: the previous card, or the introduction from the first card (on a phone
+  // there is no browser arrow, so the game needs its own way back).
+  const handleBack = useCallback(() => {
+    if (animating.current) return;
+    setProposedTitle('');
+    if (currentIndex === 0) {
+      router.push('/onboarding');
+    } else {
+      previousRatingCard();
+    }
+  }, [currentIndex, router, previousRatingCard]);
+
   const cardAnimatedStyle = useAnimatedStyle(() => ({
     opacity: opacity.value,
     transform: [
@@ -118,6 +130,9 @@ export function RateMode() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <View style={styles.progressContainer}>
+        <Pressable onPress={handleBack} hitSlop={10} style={styles.back}>
+          <Text style={styles.backText}>{t.common.back}</Text>
+        </Pressable>
         <Text style={styles.progressText}>
           {isComplete ? t.rate.done : `${currentIndex + 1}/${CARDS.length}`}
         </Text>
@@ -206,10 +221,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   progressContainer: {
+    width: '100%',
     marginBottom: 20,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: 10,
+  },
+  back: {
+    position: 'absolute',
+    left: 20,
+  },
+  backText: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#C4956A',
   },
   expertBadge: {
     backgroundColor: '#FAF3EC',

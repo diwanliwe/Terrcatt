@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { StyleSheet, View, Text, ScrollView, Pressable, Linking, Switch, Platform, Image } from 'react-native';
+import { StyleSheet, View, Text, ScrollView, Pressable, Linking, Switch, Platform, Image, useWindowDimensions } from 'react-native';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { useRouter } from 'expo-router';
 import { useCards } from '@/context/CardContext';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { useT } from '@/i18n';
 
-const CONTACT_EMAIL = 'marianne.cohen@sorbonne-universite.fr';
 
 // Research team shown in « L'équipe ». Edit this list once the client validates
 // names and roles (meeting of 25 Sept 2026).
@@ -21,7 +20,7 @@ const PUBLICATIONS: { key: 'resilience' | 'erosion' | 'story'; title: string; ur
   },
   {
     key: 'erosion',
-    title: 'Do Terraced Landscapes Reduce Erosion?',
+    title: 'Do Terraced Landscapes Effectively Reduce Erosion?',
     url: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7029382',
   },
   {
@@ -62,15 +61,15 @@ export default function SettingsScreen() {
   const { state, setAnimationsEnabled, setExpertMode, resetAll } = useCards();
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const t = useT();
+  // Whole photograph (16:9) on a phone; on a wide screen it was a thin strip.
+  const { width } = useWindowDimensions();
+  const bannerHeight = Math.min(Math.round(((width - 40) * 9) / 16), 460);
 
-  const handleContact = () => {
-    Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.about.contactSubject)}`);
-  };
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent}>
       <View style={styles.banner}>
-        <Image source={BANNER_PHOTO} style={styles.bannerImage} resizeMode="cover" />
+        <Image source={BANNER_PHOTO} style={[styles.bannerImage, { height: bannerHeight }]} resizeMode="cover" />
         <Text style={styles.bannerCaption}>{t.about.bannerCaption}</Text>
       </View>
 
@@ -103,7 +102,7 @@ export default function SettingsScreen() {
         <Text style={styles.ctaDescription}>{t.about.ctaBody}</Text>
         <Pressable
           style={({ pressed }) => [styles.ctaButton, pressed && styles.ctaButtonPressed]}
-          onPress={handleContact}
+          onPress={() => router.push('/contact')}
         >
           <FontAwesome name="envelope" size={16} color="#fff" />
           <Text style={styles.ctaButtonText}>{t.about.ctaButton}</Text>
@@ -120,8 +119,9 @@ export default function SettingsScreen() {
             onPress={() => Linking.openURL(pub.url)}
           >
             <View style={styles.prefText}>
-              <Text style={styles.linkTitle}>{pub.title}</Text>
+              <Text style={[styles.linkTitle, styles.linkTitleAccent]}>{pub.title}</Text>
               <Text style={styles.memberRole}>{t.about.publicationDetails[pub.key]}</Text>
+              <Text style={styles.linkUrl}>{pub.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</Text>
             </View>
             <FontAwesome name="external-link" size={14} color="#C4956A" />
           </Pressable>
@@ -262,7 +262,6 @@ const styles = StyleSheet.create({
   },
   bannerImage: {
     width: '100%',
-    height: 200,
     borderRadius: 16,
     backgroundColor: '#E3ECFF',
   },
@@ -310,6 +309,9 @@ const styles = StyleSheet.create({
     borderBottomColor: '#F1EDE7',
   },
   linkTitle: { fontSize: 15, fontWeight: '600', color: '#333' },
+  // Publications must read as links (the client didn't notice they were tappable).
+  linkTitleAccent: { color: '#8A6240', textDecorationLine: 'underline' },
+  linkUrl: { fontSize: 12, color: '#C4956A', marginTop: 2 },
   memberName: { fontSize: 16, fontWeight: '600', color: '#333' },
   memberRole: { fontSize: 13, lineHeight: 18, color: '#777', marginTop: 2 },
   sectionTitle: {

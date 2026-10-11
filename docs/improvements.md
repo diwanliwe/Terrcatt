@@ -283,3 +283,38 @@ and make the app's name obvious; the explanation of the game at the end was conf
   « » (e.g. « Toutes les cartes sont notées ! » no longer leaves the « ! » alone).
 - Welcome screen: Version C added (Version B layout with Marianne Cohen's terraces
   photograph) for the client's comparison.
+
+## Feedback from Marianne Cohen, 4 Oct 2026 (evening)
+
+- Welcome screen: **version A** kept, B and C removed. The Roya line is replaced by
+  the research question « Comment préserver le patrimoine des terrasses de culture et
+  les adapter au changement climatique ? » (her proposal; the Roya facts stay in « En
+  savoir plus »). The FR / EN / IT switch on the photo is now discreet (text only).
+- « Comment avez-vous découvert Terrcatt ? »: « Autre » shows an optional text field
+  (`profile.sourceOther`).
+- « Nous contacter » opens an in-app page (`app/contact.tsx`): message + optional
+  email, stored in the `messages` table (migration 0005, RPC `send_message`), instead
+  of a mailto: link that opened Outlook. Read them with
+  `select * from messages order by created_at desc;`.
+- Migration 0005 also promotes `source_other` and `language` to columns on
+  `participants` (and backfills them).
+- Publications in « En savoir plus » now look like links (accent colour, underline,
+  address shown); second title updated to « Do Terraced Landscapes Effectively Reduce
+  Erosion? ».
+
+## Rest of the 4 Oct feedback, done on 11 Oct 2026
+
+- Onboarding: new step `language` right after the welcome image (Français / English /
+  Italiano) and new step `preferences` after the three profile questions (classic or
+  expert mode, animations). Both stay editable in « En savoir plus ».
+- Back navigation on a phone: « ← Retour » in the game (`RateMode`): previous card
+  (`PREVIOUS_RATING_CARD`, the card can be rated again), or the introduction from the
+  first card.
+- « En savoir plus » banner: height follows the photo's 16:9 ratio (max 460) instead of
+  a fixed 200px, which was a thin strip on a computer. Card page photo shown in full (4:3).
+- Welcome photo: version A (valley view) kept. Trials of the same full-screen layout
+  with the version C photo and with the terraces photo sent by SMS are in
+  `docs/welcome-trials/accueil-essais-photos.png`: close-ups read less well behind the
+  text than the wide view.
+- Waiting for the client: her comment texts for each card (expert mode), then
+  Occitan / Catalan / Spanish (one `i18n/<code>.ts` file each, plus `LANGUAGES`).

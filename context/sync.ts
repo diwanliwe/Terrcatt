@@ -63,3 +63,26 @@ export async function deleteSnapshot(userId: string, deviceSecret: string): Prom
     return false;
   }
 }
+
+/** Contact page: store a free-text message (and optional email) for the team. */
+export async function sendMessage(
+  userId: string,
+  deviceSecret: string,
+  message: string,
+  email: string,
+  language: string,
+): Promise<boolean> {
+  if (!supabase || !userId || !deviceSecret) return false;
+  try {
+    const { error } = await supabase.rpc('send_message', {
+      p_user_id: userId,
+      p_secret: deviceSecret,
+      p_message: message,
+      p_email: email,
+      p_language: language,
+    });
+    return !error;
+  } catch {
+    return false;
+  }
+}

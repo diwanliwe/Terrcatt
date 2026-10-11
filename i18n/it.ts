@@ -24,13 +24,23 @@ const it: Strings = {
 
   onboarding: {
     tagline: 'Un **gioco** di condivisione delle conoscenze per aiutare a decidere come **recuperare i terrazzamenti**.',
-    valley:
-      "Nella **valle Roia**, tra il Mercantour e il Mediterraneo, **23.000 terrazzamenti in pietra a secco**, un saper fare **riconosciuto dall'UNESCO**.",
+    question: 'Come **preservare il patrimonio dei terrazzamenti agricoli** e **adattarli al cambiamento climatico**?',
+    languageTitle: 'In quale lingua vuoi giocare?',
+    preferencesTitle: 'Come vuoi giocare?',
+    preferencesSubtitle: 'Puoi cambiare idea in qualsiasi momento in «Scopri di più».',
+    modes: {
+      classic: { label: 'Modalità classica', hint: 'Ogni carta mostra il suo titolo.' },
+      expert: {
+        label: 'Modalità esperto',
+        hint: 'Carte senza titolo: indovina cosa rappresentano e proponi il tuo titolo.',
+      },
+    },
     roleTitle: 'Chi sei?',
     roleSubtitle: 'Il tuo profilo ci aiuta a confrontare i diversi sguardi sul paesaggio.',
     roleHint: 'Più risposte possibili',
     territoryTitle: 'Qual è il tuo legame con il territorio?',
     sourceTitle: 'Come hai conosciuto Terrcatt?',
+    sourceOtherPlaceholder: 'Specifica se vuoi (facoltativo)',
     roles: {
       owner: 'Proprietario/a di terrazzamenti o di terreni',
       'public-actor': 'Amministratore/trice o ente pubblico',
@@ -152,7 +162,6 @@ const it: Strings = {
     ctaBody:
       'Ti occupi di recupero del paesaggio, di gestione partecipativa del territorio o di resilienza dopo una catastrofe? Contattaci per capire come questo metodo può adattarsi al tuo contesto.',
     ctaButton: 'Contattaci',
-    contactSubject: 'Progetto Terrcatt: presa di contatto',
     publicationsTitle: 'Le ricerche',
     publicationsBody:
       'Lo «sguardo dello studio» mostrato nei tuoi risultati proviene dalle osservazioni sul campo pubblicate dal gruppo.',
@@ -215,6 +224,22 @@ const it: Strings = {
         'Conferma. Terrcatt si apre in una finestra propria, senza schede.',
       ],
     },
+  },
+
+  contact: {
+    title: 'Contattaci',
+    lead:
+      'Una domanda, un commento sul gioco, un progetto simile per il tuo territorio? Scrivici qui: il tuo messaggio arriva direttamente al gruppo.',
+    messageLabel: 'Il tuo messaggio',
+    messagePlaceholder: 'Scrivi il tuo messaggio…',
+    emailLabel: 'Il tuo indirizzo email (facoltativo)',
+    emailHint: 'Solo se desideri una risposta.',
+    send: 'Invia',
+    sending: 'Invio…',
+    sentTitle: 'Grazie, il tuo messaggio è stato inviato!',
+    sentText: 'Il gruppo ti risponderà se hai lasciato il tuo indirizzo.',
+    another: 'Invia un altro messaggio',
+    error: "Non è stato possibile inviare il messaggio. Controlla la connessione e riprova.",
   },
 
   notFound: {

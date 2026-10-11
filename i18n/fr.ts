@@ -26,13 +26,23 @@ const fr = {
 
   onboarding: {
     tagline: 'Un **jeu** de partage des connaissances pour aider à la décision de **réhabiliter les terrasses**.',
-    valley:
-      "Dans la **vallée de la Roya**, entre Mercantour et Méditerranée, **23 000 terrasses en pierre sèche**, un savoir-faire **reconnu par l'UNESCO**.",
+    question: 'Comment **préserver le patrimoine des terrasses de culture** et les **adapter au changement climatique** ?',
+    languageTitle: 'Dans quelle langue souhaitez-vous jouer\u00a0?',
+    preferencesTitle: 'Comment souhaitez-vous jouer\u00a0?',
+    preferencesSubtitle: 'Vous pourrez changer d\'avis à tout moment dans «\u00a0En savoir plus\u00a0».',
+    modes: {
+      classic: { label: 'Mode classique', hint: 'Chaque carte affiche son titre.' },
+      expert: {
+        label: 'Mode expert',
+        hint: "Cartes sans titre\u00a0: devinez ce qu'elles illustrent et proposez votre propre titre.",
+      },
+    },
     roleTitle: 'Qui êtes-vous ?',
     roleSubtitle: 'Votre profil nous aide à comparer les regards sur le paysage.',
     roleHint: 'Plusieurs réponses possibles',
     territoryTitle: 'Quel est votre lien avec le territoire ?',
     sourceTitle: 'Comment avez-vous découvert Terrcatt ?',
+    sourceOtherPlaceholder: 'Précisez si vous le souhaitez (facultatif)',
     roles: {
       owner: 'Propriétaire de terrasses ou de terrain',
       'public-actor': 'Élu·e ou acteur public',
@@ -155,7 +165,6 @@ const fr = {
     ctaBody:
       "Vous êtes confronté à des enjeux de réhabilitation paysagère, de gestion participative du territoire ou de résilience post-catastrophe ? Contactez-nous pour explorer comment cette méthodologie peut s'adapter à votre contexte.",
     ctaButton: 'Nous contacter',
-    contactSubject: 'Projet Terrcatt : prise de contact',
     publicationsTitle: 'Les travaux de recherche',
     publicationsBody:
       "Le « regard de l'étude » affiché dans vos résultats provient des observations de terrain publiées par l'équipe.",
@@ -218,6 +227,22 @@ const fr = {
         "Confirmez. Terrcatt s'ouvre dans sa propre fenêtre, sans onglets.",
       ],
     },
+  },
+
+  contact: {
+    title: 'Nous contacter',
+    lead:
+      "Une question, une remarque sur le jeu, un projet similaire pour votre territoire ? Écrivez-nous ici : votre message arrive directement à l'équipe.",
+    messageLabel: 'Votre message',
+    messagePlaceholder: 'Écrivez votre message…',
+    emailLabel: 'Votre adresse e-mail (facultatif)',
+    emailHint: 'Seulement si vous souhaitez une réponse.',
+    send: 'Envoyer',
+    sending: 'Envoi…',
+    sentTitle: 'Merci, votre message est bien envoyé !',
+    sentText: "L'équipe vous répondra si vous avez laissé votre adresse.",
+    another: 'Envoyer un autre message',
+    error: "L'envoi n'a pas fonctionné. Vérifiez votre connexion et réessayez.",
   },
 
   notFound: {
