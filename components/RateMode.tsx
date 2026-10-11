@@ -103,17 +103,14 @@ export function RateMode() {
     [isComplete, currentCard, width, translateX, scale, opacity, commitRating]
   );
 
-  // Back: the previous card, or the introduction from the first card (on a phone
-  // there is no browser arrow, so the game needs its own way back).
+  // Back to the previous card, which can be rated again: the new score replaces the
+  // old one. Not offered on the first card (on a phone there is no browser arrow, so
+  // the game needs its own way back).
   const handleBack = useCallback(() => {
-    if (animating.current) return;
+    if (animating.current || currentIndex === 0) return;
     setProposedTitle('');
-    if (currentIndex === 0) {
-      router.push('/onboarding');
-    } else {
-      previousRatingCard();
-    }
-  }, [currentIndex, router, previousRatingCard]);
+    previousRatingCard();
+  }, [currentIndex, previousRatingCard]);
 
   const cardAnimatedStyle = useAnimatedStyle(() => ({
     opacity: opacity.value,
@@ -130,9 +127,11 @@ export function RateMode() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <View style={styles.progressContainer}>
-        <Pressable onPress={handleBack} hitSlop={10} style={styles.back}>
-          <Text style={styles.backText}>{t.common.back}</Text>
-        </Pressable>
+        {currentIndex > 0 && (
+          <Pressable onPress={handleBack} hitSlop={10} style={styles.back}>
+            <Text style={styles.backText}>{t.common.back}</Text>
+          </Pressable>
+        )}
         <Text style={styles.progressText}>
           {isComplete ? t.rate.done : `${currentIndex + 1}/${CARDS.length}`}
         </Text>

@@ -308,8 +308,8 @@ and make the app's name obvious; the explanation of the game at the end was conf
   Italiano) and new step `preferences` after the three profile questions (classic or
   expert mode, animations). Both stay editable in « En savoir plus ».
 - Back navigation on a phone: « ← Retour » in the game (`RateMode`): previous card
-  (`PREVIOUS_RATING_CARD`, the card can be rated again), or the introduction from the
-  first card.
+  (`PREVIOUS_RATING_CARD`, the card can be rated again and the new score replaces the
+  old one). Not shown on the first card.
 - « En savoir plus » banner: height follows the photo's 16:9 ratio (max 460) instead of
   a fixed 200px, which was a thin strip on a computer. Card page photo shown in full (4:3).
 - Welcome photo: version A (valley view) kept. Trials of the same full-screen layout
