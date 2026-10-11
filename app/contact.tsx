@@ -27,18 +27,32 @@ export default function ContactScreen() {
   const t = useT();
   const { sendContactMessage } = useCards();
   const [message, setMessage] = useState('');
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
-  const canSend = message.trim().length > 0 && status !== 'sending';
+  // Every field is mandatory: the team needs to know who to answer, and where.
+  const emailValid = /^\S+@\S+\.\S+$/.test(email.trim());
+  // Shown under the fields after a tap on « Envoyer » with something missing.
+  const [showMissing, setShowMissing] = useState(false);
+  const missing = [
+    !name.trim() && t.contact.missingName,
+    !emailValid && (email.trim() ? t.contact.invalidEmail : t.contact.missingEmail),
+    !message.trim() && t.contact.missingMessage,
+  ].filter((m): m is string => !!m);
+  const canSend = status !== 'sending';
 
   const send = async () => {
     if (!canSend) return;
+    if (missing.length > 0) {
+      setShowMissing(true);
+      return;
+    }
+    setShowMissing(false);
     setStatus('sending');
-    const ok = await sendContactMessage(message.trim(), email.trim());
+    const ok = await sendContactMessage(message.trim(), email.trim(), name.trim());
     if (ok) {
       setMessage('');
-      setEmail('');
     }
     setStatus(ok ? 'sent' : 'error');
   };
@@ -77,16 +91,15 @@ export default function ContactScreen() {
               <Text style={styles.lead}>{t.contact.lead}</Text>
 
               <View style={styles.field}>
-                <Text style={styles.label}>{t.contact.messageLabel}</Text>
+                <Text style={styles.label}>{t.contact.nameLabel}</Text>
                 <TextInput
-                  style={[styles.input, styles.messageInput]}
-                  value={message}
-                  onChangeText={setMessage}
-                  placeholder={t.contact.messagePlaceholder}
+                  style={styles.input}
+                  value={name}
+                  onChangeText={setName}
                   placeholderTextColor="#A39E98"
-                  multiline
-                  maxLength={4000}
-                  textAlignVertical="top"
+                  autoComplete="name"
+                  autoCorrect={false}
+                  maxLength={120}
                 />
               </View>
 
@@ -106,6 +119,28 @@ export default function ContactScreen() {
                 />
                 <Text style={styles.hint}>{t.contact.emailHint}</Text>
               </View>
+
+              <View style={styles.field}>
+                <Text style={styles.label}>{t.contact.messageLabel}</Text>
+                <TextInput
+                  style={[styles.input, styles.messageInput]}
+                  value={message}
+                  onChangeText={setMessage}
+                  placeholder={t.contact.messagePlaceholder}
+                  placeholderTextColor="#A39E98"
+                  multiline
+                  maxLength={4000}
+                  textAlignVertical="top"
+                />
+              </View>
+
+              {showMissing && missing.length > 0 && (
+                <View style={styles.missingBox}>
+                  {missing.map((m) => (
+                    <Text key={m} style={styles.error}>{m}</Text>
+                  ))}
+                </View>
+              )}
 
               {status === 'error' && <Text style={styles.error}>{t.contact.error}</Text>}
 
@@ -156,6 +191,7 @@ const styles = StyleSheet.create({
   },
   messageInput: { minHeight: 150 },
   hint: { fontSize: 12, color: '#8A8580' },
+  missingBox: { gap: 4 },
   error: { fontSize: 14, color: '#D9534F', textAlign: 'center' },
   sendButton: {
     flexDirection: 'row',

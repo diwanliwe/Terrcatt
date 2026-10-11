@@ -80,83 +80,6 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>{t.about.researchTitle}</Text>
-        <Text style={styles.paragraph}>{t.about.researchBody1}</Text>
-        <Text style={styles.paragraph}>{t.about.researchBody2}</Text>
-        <Text style={styles.paragraph}>{t.about.researchBody3}</Text>
-      </View>
-
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>{t.about.teamTitle}</Text>
-        {TEAM.map((member) => (
-          <View key={member.name} style={styles.memberRow}>
-            <Text style={styles.memberName}>{member.name}</Text>
-            <Text style={styles.memberRole}>{t.about.teamRoles[member.key]}</Text>
-          </View>
-        ))}
-      </View>
-
-      <View style={styles.ctaBox}>
-        <FontAwesome name="map-marker" size={24} color="#C4956A" style={styles.ctaIcon} />
-        <Text style={styles.ctaTitle}>{t.about.ctaTitle}</Text>
-        <Text style={styles.ctaDescription}>{t.about.ctaBody}</Text>
-        <Pressable
-          style={({ pressed }) => [styles.ctaButton, pressed && styles.ctaButtonPressed]}
-          onPress={() => router.push('/contact')}
-        >
-          <FontAwesome name="envelope" size={16} color="#fff" />
-          <Text style={styles.ctaButtonText}>{t.about.ctaButton}</Text>
-        </Pressable>
-      </View>
-
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>{t.about.publicationsTitle}</Text>
-        <Text style={styles.paragraph}>{t.about.publicationsBody}</Text>
-        {PUBLICATIONS.map((pub) => (
-          <Pressable
-            key={pub.url}
-            style={({ pressed }) => [styles.linkRow, pressed && { opacity: 0.6 }]}
-            onPress={() => Linking.openURL(pub.url)}
-          >
-            <View style={styles.prefText}>
-              <Text style={[styles.linkTitle, styles.linkTitleAccent]}>{pub.title}</Text>
-              <Text style={styles.memberRole}>{t.about.publicationDetails[pub.key]}</Text>
-              <Text style={styles.linkUrl}>{pub.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</Text>
-            </View>
-            <FontAwesome name="external-link" size={14} color="#C4956A" />
-          </Pressable>
-        ))}
-      </View>
-
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>{t.about.creditsTitle}</Text>
-        <Text style={styles.paragraph}>{t.about.creditsCards}</Text>
-        <Pressable
-          style={({ pressed }) => [styles.linkRow, pressed && { opacity: 0.6 }]}
-          onPress={() => Linking.openURL(ILLUSTRATIONS_CREDIT.url)}
-        >
-          <View style={styles.prefText}>
-            <Text style={styles.memberRole}>{ILLUSTRATIONS_CREDIT.citation}</Text>
-            <Text style={styles.memberRole}>{t.about.creditsCardsLicence}</Text>
-          </View>
-          <FontAwesome name="external-link" size={14} color="#C4956A" />
-        </Pressable>
-        <Text style={styles.paragraph}>{t.about.creditsPhotos}</Text>
-        <Pressable
-          style={({ pressed }) => [styles.linkRow, pressed && { opacity: 0.6 }]}
-          onPress={() => Linking.openURL(ENTRY_PHOTO_CREDIT.url)}
-        >
-          <View style={styles.prefText}>
-            <Text style={styles.memberRole}>{ENTRY_PHOTO_CREDIT.citation}</Text>
-            <Text style={styles.memberRole}>{t.about.creditsEntryPhotoLicence}</Text>
-          </View>
-          <FontAwesome name="external-link" size={14} color="#C4956A" />
-        </Pressable>
-      </View>
-
-      <View style={styles.divider} />
-
-      <View style={styles.section}>
         <Text style={styles.sectionTitle}>{t.about.preferencesTitle}</Text>
         <View style={styles.prefRow}>
           <View style={styles.prefText}>
@@ -210,6 +133,81 @@ export default function SettingsScreen() {
             <Text style={styles.prefHint}>{t.about.replayIntroHint}</Text>
           </View>
           <FontAwesome name="chevron-right" size={14} color="#BBB" />
+        </Pressable>
+      </View>
+
+      <View style={styles.ctaBox}>
+        <FontAwesome name="map-marker" size={24} color="#C4956A" style={styles.ctaIcon} />
+        <Text style={styles.ctaTitle}>{t.about.ctaTitle}</Text>
+        <Text style={styles.ctaDescription}>{t.about.ctaBody}</Text>
+        <Pressable
+          style={({ pressed }) => [styles.ctaButton, pressed && styles.ctaButtonPressed]}
+          onPress={() => router.push('/contact')}
+        >
+          <FontAwesome name="envelope" size={16} color="#fff" />
+          <Text style={styles.ctaButtonText}>{t.about.ctaButton}</Text>
+        </Pressable>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>{t.about.researchTitle}</Text>
+        <Text style={styles.paragraph}>{t.about.researchBody1}</Text>
+        <Text style={styles.paragraph}>{t.about.researchBody2}</Text>
+        <Text style={styles.paragraph}>{t.about.researchBody3}</Text>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>{t.about.teamTitle}</Text>
+        {TEAM.map((member) => (
+          <View key={member.name} style={styles.memberRow}>
+            <Text style={styles.memberName}>{member.name}</Text>
+            <Text style={styles.memberRole}>{t.about.teamRoles[member.key]}</Text>
+          </View>
+        ))}
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>{t.about.publicationsTitle}</Text>
+        <Text style={styles.paragraph}>{t.about.publicationsBody}</Text>
+        {PUBLICATIONS.map((pub) => (
+          <Pressable
+            key={pub.url}
+            style={({ pressed }) => [styles.linkRow, pressed && { opacity: 0.6 }]}
+            onPress={() => Linking.openURL(pub.url)}
+          >
+            <View style={styles.prefText}>
+              <Text style={[styles.linkTitle, styles.linkTitleAccent]}>{pub.title}</Text>
+              <Text style={styles.memberRole}>{t.about.publicationDetails[pub.key]}</Text>
+              <Text style={styles.linkUrl}>{pub.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</Text>
+            </View>
+            <FontAwesome name="external-link" size={14} color="#C4956A" />
+          </Pressable>
+        ))}
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>{t.about.creditsTitle}</Text>
+        <Text style={styles.paragraph}>{t.about.creditsCards}</Text>
+        <Pressable
+          style={({ pressed }) => [styles.linkRow, pressed && { opacity: 0.6 }]}
+          onPress={() => Linking.openURL(ILLUSTRATIONS_CREDIT.url)}
+        >
+          <View style={styles.prefText}>
+            <Text style={styles.memberRole}>{ILLUSTRATIONS_CREDIT.citation}</Text>
+            <Text style={styles.memberRole}>{t.about.creditsCardsLicence}</Text>
+          </View>
+          <FontAwesome name="external-link" size={14} color="#C4956A" />
+        </Pressable>
+        <Text style={styles.paragraph}>{t.about.creditsPhotos}</Text>
+        <Pressable
+          style={({ pressed }) => [styles.linkRow, pressed && { opacity: 0.6 }]}
+          onPress={() => Linking.openURL(ENTRY_PHOTO_CREDIT.url)}
+        >
+          <View style={styles.prefText}>
+            <Text style={styles.memberRole}>{ENTRY_PHOTO_CREDIT.citation}</Text>
+            <Text style={styles.memberRole}>{t.about.creditsEntryPhotoLicence}</Text>
+          </View>
+          <FontAwesome name="external-link" size={14} color="#C4956A" />
         </Pressable>
       </View>
 
@@ -326,11 +324,6 @@ const styles = StyleSheet.create({
     color: '#555',
     marginBottom: 10,
   },
-  divider: {
-    height: 1,
-    backgroundColor: '#EAE5DF',
-    marginBottom: 24,
-  },
   prefRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -384,6 +377,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   version: {
+    borderTopWidth: 1,
+    borderTopColor: '#EAE5DF',
+    paddingTop: 20,
     textAlign: 'center',
     fontSize: 13,
     color: '#aaa',

@@ -318,3 +318,16 @@ and make the app's name obvious; the explanation of the game at the end was conf
   text than the wide view.
 - Waiting for the client: her comment texts for each card (expert mode), then
   Occitan / Catalan / Spanish (one `i18n/<code>.ts` file each, plus `LANGUAGES`).
+
+## Review with Diwan, 11 Oct 2026
+
+- Welcome screen on wide screens (width >= 700): title, question, dots and button form
+  one vertically centred group instead of the button being pinned to the bottom edge.
+  Phones unchanged.
+- Welcome photo preview for the client comparison: `/onboarding?photo=genets` (photo
+  sent by SMS) or `?photo=terrasses` (version C photo). Remove once the photo is settled.
+- « En savoir plus » reordered top-down: photo and project name, preferences, contact
+  call to action, then the explanations, all open (research, team, publications,
+  credits, data).
+- Contact page: name field added; name, email and message all mandatory, without
+  « obligatoire » / « facultatif » labels (migration 0006, `messages.name`).

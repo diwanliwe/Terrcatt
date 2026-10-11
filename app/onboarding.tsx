@@ -8,8 +8,9 @@ import {
   ScrollView,
   Switch,
   useWindowDimensions,
+  ImageSourcePropType,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -28,6 +29,14 @@ import { Language } from '@/i18n/language';
 // Entry photograph: the Roya valley and Breil-sur-Roya seen from the Arpette summit.
 // Horizon06, CC BY-SA 4.0, Wikimedia Commons (credited in « En savoir plus »).
 const ENTRY_PHOTO = require('@/assets/images/roya-vallee.jpg');
+// Candidate photographs from the client, for comparison only: /onboarding?photo=genets
+// or ?photo=terrasses shows the welcome screen with them. Remove once the photo is settled.
+const PREVIEW_PHOTOS: Record<string, ImageSourcePropType> = {
+  terrasses: require('@/assets/images/roya-terrasses.jpg'),
+  genets: require('@/assets/images/roya-terrasses-genets.jpg'),
+};
+// From this width up (tablet, computer) the welcome texts and button form one centred group.
+const WIDE_SCREEN = 700;
 
 
 const RATING_DOTS = [
@@ -141,7 +150,7 @@ function AnimatedRatingScale() {
 const KEN_BURNS_MS = 20000;
 const KEN_BURNS_SCALE = 1.1;
 
-function DriftingPhoto({ animated }: { animated: boolean }) {
+function DriftingPhoto({ animated, source }: { animated: boolean; source: ImageSourcePropType }) {
   const scale = useSharedValue(1);
 
   useEffect(() => {
@@ -152,7 +161,7 @@ function DriftingPhoto({ animated }: { animated: boolean }) {
 
   return (
     <Animated.Image
-      source={ENTRY_PHOTO}
+      source={source}
       style={[StyleSheet.absoluteFill, styles.image, animatedStyle]}
       resizeMode="cover"
     />
@@ -240,6 +249,9 @@ export default function OnboardingScreen() {
   const { width, height } = useWindowDimensions();
   const { state, setProfile, setLanguage, setExpertMode, setAnimationsEnabled, completeOnboarding } = useCards();
   const t = useT();
+  const { photo } = useLocalSearchParams<{ photo?: string }>();
+  const entryPhoto = (photo && PREVIEW_PHOTOS[photo]) || ENTRY_PHOTO;
+  const wide = width >= WIDE_SCREEN;
   const [stepIndex, setStepIndex] = useState(0);
   // Revisit from « En savoir plus » (already qualified) vs first arrival (gated).
   const isRevisit = state.onboardingCompletedAt !== null;
@@ -521,8 +533,8 @@ export default function OnboardingScreen() {
   // Title screen (version A, chosen by the client on 4 Oct 2026): the name, what it
   // is (a game), then the research question behind it.
   const renderHook = () => (
-    <View style={[styles.container, styles.splashContainer]}>
-      <DriftingPhoto animated={state.animationsEnabled} />
+    <View style={[styles.container, styles.splashContainer, wide && styles.splashContainerWide]}>
+      <DriftingPhoto animated={state.animationsEnabled} source={entryPhoto} />
       <LinearGradient
         colors={['rgba(20,14,8,0.45)', 'rgba(20,14,8,0.4)', 'rgba(20,14,8,0.88)']}
         locations={[0, 0.5, 1]}
@@ -531,12 +543,12 @@ export default function OnboardingScreen() {
       <View style={[styles.languageCorner, { top: insets.top + 12 }]}>
         <LanguageSwitcher onPhoto />
       </View>
-      <View style={[styles.splashContent, { paddingTop: insets.top }]}>
+      <View style={[styles.splashContent, wide && styles.splashContentWide, { paddingTop: insets.top }]}>
         <Text style={styles.splashWordmark}>Terrcatt</Text>
         <Rich text={t.onboarding.tagline} style={styles.splashPhrase} />
       </View>
       <Rich text={t.onboarding.question} style={styles.splashQuestion} />
-      <View style={{ paddingBottom: insets.bottom + 20 }}>{renderFooter(true)}</View>
+      <View style={{ paddingBottom: wide ? 0 : insets.bottom + 20 }}>{renderFooter(true)}</View>
     </View>
   );
 
@@ -611,6 +623,15 @@ const styles = StyleSheet.create({
   splashContainer: {
     backgroundColor: '#2A2118',
     overflow: 'hidden',
+  },
+  splashContainerWide: {
+    justifyContent: 'center',
+  },
+  splashContentWide: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
+    marginBottom: 36,
   },
   splashContent: {
     flex: 1,

@@ -70,6 +70,7 @@ export async function sendMessage(
   deviceSecret: string,
   message: string,
   email: string,
+  name: string,
   language: string,
 ): Promise<boolean> {
   if (!supabase || !userId || !deviceSecret) return false;
@@ -80,6 +81,7 @@ export async function sendMessage(
       p_message: message,
       p_email: email,
       p_language: language,
+      p_name: name,
     });
     return !error;
   } catch {

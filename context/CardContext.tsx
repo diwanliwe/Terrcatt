@@ -155,7 +155,7 @@ interface CardContextType {
   /** Expert mode: the player's own title for a card (empty string clears it). */
   setCardTitle: (cardId: number, title: string) => void;
   /** Contact page: sends a message to the team. Resolves false if it could not be sent. */
-  sendContactMessage: (message: string, email: string) => Promise<boolean>;
+  sendContactMessage: (message: string, email: string, name: string) => Promise<boolean>;
   /** Wipes every local trace and starts as a brand-new anonymous participant. */
   resetAll: () => Promise<void>;
   /** Clears the game and starts the next run for the same participant. */
@@ -455,12 +455,12 @@ export function CardProvider({ children }: { children: ReactNode }) {
     dispatch({ type: 'NEW_RUN' });
   };
 
-  const sendContactMessage = async (message: string, email: string) => {
+  const sendContactMessage = async (message: string, email: string, name: string) => {
     const s = latest.current;
     // The message references the participant row: make sure it exists first.
     const { deviceSecret, events, ...snapshot } = s;
     if (!(await pushSnapshot(s.userId, deviceSecret, snapshot))) return false;
-    return sendMessage(s.userId, deviceSecret, message, email, s.language);
+    return sendMessage(s.userId, deviceSecret, message, email, name, s.language);
   };
 
   const resetAll = async () => {
