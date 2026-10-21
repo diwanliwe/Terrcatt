@@ -1,9 +1,9 @@
 import { CARDS, CardData, CardComment } from '@/context/CardContext';
 
-// Terrain truth: "Ranking des 18 cartes du jeu Terrcatt" (M. Cohen, 15 Sept 2026)
+// Terrain truth: "Ranking des 18 cartes du jeu Terrcatt" (M. Cohen, 12 Oct 2026)
 export const GROUND_TRUTH_SCORES: Record<number, number> = {
   1: -1, 2: -1, 3: 2, 4: 1, 5: 1, 6: -1, 7: 2, 8: 0, 9: 1,
-  10: 2, 11: 0, 12: -2, 13: -1, 14: -1, 15: 0, 16: 1, 17: -2, 18: 2,
+  10: 2, 11: -1, 12: -2, 13: -1, 14: -1, 15: 0, 16: 1, 17: -2, 18: 2,
 };
 
 // The study's one-line explanation of each card is translated: see `cards` in i18n/fr.ts.

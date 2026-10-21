@@ -39,12 +39,6 @@ const ILLUSTRATIONS_CREDIT = {
   url: 'https://media.hal.science/view/index/docid/5750828',
 };
 
-// Welcome-screen valley view (onboarding), freely licensed: attribution required.
-const ENTRY_PHOTO_CREDIT = {
-  citation: "Horizon06, « Breil-sur-Roya, vue depuis le sommet de l'Arpette ».",
-  url: 'https://commons.wikimedia.org/wiki/File:Breil-sur-Roya_Vue_depuis_le_sommet_de_l%27Arpette.jpg',
-};
-
 // Landscape photographs sent by the client (30 Sept 2026), taken in the Roya
 // valley in April 2025. TODO: confirm the photographer's name for the credit.
 const BANNER_PHOTO = require('@/assets/images/roya-oliviers.jpg');
@@ -199,16 +193,6 @@ export default function SettingsScreen() {
           <FontAwesome name="external-link" size={14} color="#C4956A" />
         </Pressable>
         <Text style={styles.paragraph}>{t.about.creditsPhotos}</Text>
-        <Pressable
-          style={({ pressed }) => [styles.linkRow, pressed && { opacity: 0.6 }]}
-          onPress={() => Linking.openURL(ENTRY_PHOTO_CREDIT.url)}
-        >
-          <View style={styles.prefText}>
-            <Text style={styles.memberRole}>{ENTRY_PHOTO_CREDIT.citation}</Text>
-            <Text style={styles.memberRole}>{t.about.creditsEntryPhotoLicence}</Text>
-          </View>
-          <FontAwesome name="external-link" size={14} color="#C4956A" />
-        </Pressable>
       </View>
 
       <View style={styles.section}>

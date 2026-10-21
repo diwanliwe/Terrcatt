@@ -172,11 +172,10 @@ const it: Strings = {
     },
     creditsTitle: 'Crediti delle illustrazioni',
     creditsCards:
-      'Le illustrazioni delle carte sono realizzate a partire da fotografie scattate sul campo nella Roia da Marianne Cohen. Sono disponibili con licenza Creative Commons.',
+      "Le illustrazioni delle carte sono realizzate a partire da fotografie scattate sul campo da Marianne Cohen durante le sue missioni nella Roia. Eccezioni: le immagini del capriolo e del cinghiale sono adattate da fotografie libere da diritti, quella dell'agricoltore con l'aratro da una fotografia degli Archivi dipartimentali delle Alpi Marittime (archives06). Sono disponibili con licenza Creative Commons.",
     creditsCardsLicence: 'Licenza Creative Commons, archivio HAL (MediHAL).',
     creditsPhotos:
-      "Le fotografie dei terrazzamenti (questa pagina e le schede delle carte) sono state scattate nella valle Roia nell'aprile 2025 dal gruppo del progetto. La vista della valle nella schermata iniziale è pubblicata con licenza libera:",
-    creditsEntryPhotoLicence: 'Licenza CC BY-SA 4.0, Wikimedia Commons (contrasto ritoccato).',
+      "Le fotografie dei terrazzamenti (schermata iniziale, questa pagina e le schede delle carte) sono state scattate nella valle Roia nell'aprile 2025 dal gruppo del progetto.",
     preferencesTitle: 'Preferenze',
     expertLabel: 'Modalità esperto',
     expertHint: 'Carte senza titolo: indovina cosa rappresentano e proponi il tuo titolo. Opzione in prova.',
@@ -265,7 +264,7 @@ const it: Strings = {
     },
     3: {
       name: 'Apicoltura',
-      explanation: "L'apicoltura è favorevole nei terrazzamenti in cui le piante sono impollinate dagli insetti.",
+      explanation: "I terrazzamenti in cui le piante sono impollinate dagli insetti offrono un potenziale mellifero per l'apicoltura.",
     },
     4: {
       name: "Drenaggio dell'acqua",
@@ -297,7 +296,7 @@ const it: Strings = {
     },
     10: {
       name: 'Patrimonio paesaggistico',
-      explanation: "Il patrimonio paesaggistico è riconosciuto dall'UNESCO, con una dimensione estetica.",
+      explanation: "I muri a secco sono riconosciuti dall'UNESCO come patrimonio paesaggistico, con una dimensione estetica.",
     },
     11: {
       name: 'Pendio molto ripido',
@@ -318,12 +317,13 @@ const it: Strings = {
     },
     15: {
       name: 'Ruolo della fauna selvatica',
-      explanation: 'Il ruolo della fauna selvatica è ambiguo.',
+      explanation:
+        'Il ruolo della fauna selvatica è ambiguo: porta biodiversità faunistica, ma i suoi spostamenti rischiano di danneggiare i muri a secco.',
     },
     16: {
       name: "Stoccaggio dell'acqua",
       explanation:
-        "I terrazzamenti trattengono un po' più d'acqua dei versanti non terrazzati durante gli eventi estremi (piene, siccità).",
+        "Le superfici terrazzate sono un po' più umide delle superfici non terrazzate durante gli eventi estremi (piene, siccità).",
     },
     17: {
       name: 'Substrato geologico fragile (detriti di falda)',

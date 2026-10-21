@@ -10,7 +10,7 @@ import {
   useWindowDimensions,
   ImageSourcePropType,
 } from 'react-native';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useRouter } from 'expo-router';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -26,15 +26,9 @@ import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { useT, Rich, LANGUAGES } from '@/i18n';
 import { Language } from '@/i18n/language';
 
-// Entry photograph: the Roya valley and Breil-sur-Roya seen from the Arpette summit.
-// Horizon06, CC BY-SA 4.0, Wikimedia Commons (credited in « En savoir plus »).
-const ENTRY_PHOTO = require('@/assets/images/roya-vallee.jpg');
-// Candidate photographs from the client, for comparison only: /onboarding?photo=genets
-// or ?photo=terrasses shows the welcome screen with them. Remove once the photo is settled.
-const PREVIEW_PHOTOS: Record<string, ImageSourcePropType> = {
-  terrasses: require('@/assets/images/roya-terrasses.jpg'),
-  genets: require('@/assets/images/roya-terrasses-genets.jpg'),
-};
+// Entry photograph: maintained dry-stone terraces in the Roya valley (project team,
+// April 2025), chosen by the client on 12 Oct 2026 so the terraces are visible at first sight.
+const ENTRY_PHOTO = require('@/assets/images/roya-terrasses.jpg');
 // From this width up (tablet, computer) the welcome texts and button form one centred group.
 const WIDE_SCREEN = 700;
 
@@ -249,8 +243,6 @@ export default function OnboardingScreen() {
   const { width, height } = useWindowDimensions();
   const { state, setProfile, setLanguage, setExpertMode, setAnimationsEnabled, completeOnboarding } = useCards();
   const t = useT();
-  const { photo } = useLocalSearchParams<{ photo?: string }>();
-  const entryPhoto = (photo && PREVIEW_PHOTOS[photo]) || ENTRY_PHOTO;
   const wide = width >= WIDE_SCREEN;
   const [stepIndex, setStepIndex] = useState(0);
   // Revisit from « En savoir plus » (already qualified) vs first arrival (gated).
@@ -534,7 +526,7 @@ export default function OnboardingScreen() {
   // is (a game), then the research question behind it.
   const renderHook = () => (
     <View style={[styles.container, styles.splashContainer, wide && styles.splashContainerWide]}>
-      <DriftingPhoto animated={state.animationsEnabled} source={entryPhoto} />
+      <DriftingPhoto animated={state.animationsEnabled} source={ENTRY_PHOTO} />
       <LinearGradient
         colors={['rgba(20,14,8,0.45)', 'rgba(20,14,8,0.4)', 'rgba(20,14,8,0.88)']}
         locations={[0, 0.5, 1]}

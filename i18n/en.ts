@@ -168,11 +168,10 @@ const en: Strings = {
     },
     creditsTitle: 'Illustration credits',
     creditsCards:
-      'The card illustrations are based on photographs taken in the field in the Roya by Marianne Cohen. They are available under a Creative Commons licence.',
+      'The card illustrations are based on photographs taken in the field by Marianne Cohen during her various missions in the Roya. Exceptions: the roe deer and wild boar images are adapted from royalty-free photographs, and the farmer with his plough from a photograph from the Alpes-Maritimes departmental archives (archives06). They are available under a Creative Commons licence.',
     creditsCardsLicence: 'Creative Commons licence, HAL repository (MediHAL).',
     creditsPhotos:
-      'The terrace photographs (this page and the card pages) were taken in the Roya valley in April 2025 by the project team. The valley view on the welcome screen is published under a free licence:',
-    creditsEntryPhotoLicence: 'CC BY-SA 4.0 licence, Wikimedia Commons (contrast adjusted).',
+      'The terrace photographs (welcome screen, this page and the card pages) were taken in the Roya valley in April 2025 by the project team.',
     preferencesTitle: 'Preferences',
     expertLabel: 'Expert mode',
     expertHint: 'Cards without titles: guess what they show and suggest your own title. Test feature.',
@@ -260,7 +259,7 @@ const en: Strings = {
     },
     3: {
       name: 'Beekeeping',
-      explanation: 'Beekeeping is favourable in terraces where the plants are pollinated by insects.',
+      explanation: 'Terraces where the plants are pollinated by insects offer honey-producing potential for beekeeping.',
     },
     4: {
       name: 'Water drainage',
@@ -291,7 +290,7 @@ const en: Strings = {
     },
     10: {
       name: 'Landscape heritage',
-      explanation: 'The landscape heritage is recognised by UNESCO, with an aesthetic dimension.',
+      explanation: 'Dry-stone walls are recognised by UNESCO as landscape heritage, with an aesthetic dimension.',
     },
     11: {
       name: 'Very steep slope',
@@ -311,12 +310,13 @@ const en: Strings = {
     },
     15: {
       name: 'Role of wildlife',
-      explanation: 'The role of wildlife is ambiguous.',
+      explanation:
+        'The role of wildlife is ambiguous: it brings animal biodiversity, but its movements can damage the dry-stone walls.',
     },
     16: {
       name: 'Water storage',
       explanation:
-        'Terraces hold slightly more water than unterraced slopes during extreme events (floods, droughts).',
+        'Terraced surfaces are slightly wetter than unterraced surfaces during extreme events (floods, droughts).',
     },
     17: {
       name: 'Fragile geological substrate (scree)',

@@ -175,11 +175,10 @@ const fr = {
     },
     creditsTitle: 'Crédits des illustrations',
     creditsCards:
-      "Les illustrations des cartes sont réalisées d'après des photographies prises sur le terrain dans la Roya par Marianne Cohen. Elles sont mises à disposition sous licence Creative Commons.",
+      "Les illustrations des cartes sont réalisées d'après des photographies prises sur le terrain par Marianne Cohen lors de ses différentes missions dans la Roya. Exceptions : les images du chevreuil et du sanglier sont adaptées de photographies libres de droit, celle de l'agriculteur avec sa charrue d'une photographie des Archives départementales des Alpes-Maritimes (archives06). Elles sont mises à disposition sous licence Creative Commons.",
     creditsCardsLicence: 'Licence Creative Commons, dépôt HAL (MediHAL).',
     creditsPhotos:
-      "Les photographies de terrasses (cette page et les fiches des cartes) ont été prises dans la vallée de la Roya en avril 2025 par l'équipe du projet. La vue de la vallée en page d'accueil est publiée sous licence libre :",
-    creditsEntryPhotoLicence: 'Licence CC BY-SA 4.0, Wikimedia Commons (contraste retouché).',
+      "Les photographies de terrasses (page d'accueil, cette page et les fiches des cartes) ont été prises dans la vallée de la Roya en avril 2025 par l'équipe du projet.",
     preferencesTitle: 'Préférences',
     expertLabel: 'Mode expert',
     expertHint: "Cartes sans titre : devinez ce qu'elles illustrent et proposez votre propre titre. Option en test.",
@@ -269,7 +268,7 @@ const fr = {
     },
     3: {
       name: 'Apiculture',
-      explanation: "L'apiculture est favorable dans les terrasses où les plantes sont pollinisées par les insectes.",
+      explanation: "Les terrasses où les plantes sont pollinisées par les insectes offrent un potentiel mellifère pour l'apiculture.",
     },
     4: {
       name: "Drainage de l'eau",
@@ -297,11 +296,11 @@ const fr = {
     9: {
       name: 'Passé agricole',
       explanation:
-        'Le passé agricole est favorable à la conservation des sols, et donc à une moindre vulnérabilité aux glissements.',
+        'Le passé agricole est favorable à la conservation des sols, et donc à une moindre vulnérabilité aux glissements de terrain.',
     },
     10: {
       name: 'Patrimoine paysager',
-      explanation: "Le patrimoine paysager est reconnu par l'Unesco, avec une dimension esthétique.",
+      explanation: "Les murs en pierre sèche sont reconnus par l'Unesco comme patrimoine paysager, avec une dimension esthétique.",
     },
     11: {
       name: 'Pente très forte',
@@ -322,16 +321,17 @@ const fr = {
     },
     15: {
       name: 'Rôle de la faune sauvage',
-      explanation: 'Le rôle de la faune sauvage est ambigu.',
+      explanation:
+        'Le rôle de la faune sauvage est ambigu : elle apporte une biodiversité faunistique, mais ses déplacements risquent de dégrader les murs en pierre sèche.',
     },
     16: {
       name: "Stockage de l'eau",
       explanation:
-        'Les terrasses contiennent un peu plus d\'eau que les versants non aménagés pendant les évènements extrêmes (crue, sécheresse).',
+        'Les surfaces en terrasses sont un peu plus humides que les surfaces non aménagées pendant les évènements extrêmes (crue, sécheresse).',
     },
     17: {
       name: 'Substrat géologique fragile (éboulis)',
-      explanation: 'Une roche peu cohésive (éboulis) est un facteur de fragilité aux glissements.',
+      explanation: 'Une roche peu cohésive (éboulis) est un facteur de fragilité aux glissements de terrain.',
     },
     18: {
       name: 'Terrasse fleurie',
