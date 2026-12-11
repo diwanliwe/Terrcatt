@@ -114,6 +114,14 @@ The app is in **French, English and Italian**. French is the reference language.
 - French typography: non-breaking space (`\u00a0`) before `: ! ?` and inside « ». No em dashes in any language.
 - The legacy Swipe/Compare modes and `GameModeModal` (not reachable) are not translated.
 
+## Admin panel (admin/)
+
+Separate Vite + React app for the research team, deployed on its own at **admin.terrcatt.fr** (Vercel project with Root Directory `admin`). French only. Setup, access model and definitions: `admin/README.md`.
+
+- It reads data only through the `admin_*` functions of `supabase/migrations/0007_admin.sql`. They are security definer and call `is_admin()`, which (`0008_admin_password.sql`) checks a single team password sent in the `x-admin-password` header against a bcrypt hash in `admin_password`. Tables keep RLS on with no policies.
+- `admin/src/cards.ts` copies the card names and study scores: update it when `CARDS` or `GROUND_TRUTH_SCORES` change.
+- Supabase grants EXECUTE on new `public` functions to `anon` and `authenticated` explicitly, so `revoke ... from public` is not enough: revoke from `anon, authenticated` too for any function the game must not call.
+
 ## Key Patterns
 
 - All state is in-memory only (resets on app restart)
